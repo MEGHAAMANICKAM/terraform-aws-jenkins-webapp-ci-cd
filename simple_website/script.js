@@ -1,5 +1,4 @@
-function showMessage(){
-
-document.getElementById("message").innerHTML =
-"Your website is successfully running with Python!";
+function showMessage() {
+    document.getElementById("status").innerHTML =
+        "✅ Deployment Successful! Website updated via Jenkins CI/CD.";
 }

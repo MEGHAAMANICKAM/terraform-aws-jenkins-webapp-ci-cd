@@ -1,4 +1,7 @@
+# ---------------- BASTION SECURITY GROUP ----------------
+
 resource "aws_security_group" "bastion_sg" {
+  name   = "bastion-sg"
   vpc_id = aws_vpc.main.id
 
   ingress {
@@ -9,34 +12,23 @@ resource "aws_security_group" "bastion_sg" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-   ingress {
-    description = "Web access for Python server"
-    from_port   = 8000
-    to_port     = 8000
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  ingress {
-  description = "Jenkins"
-  from_port   = 8080
-  to_port     = 8080
-  protocol    = "tcp"
-  cidr_blocks = ["0.0.0.0/0"]
-}
-
   egress {
+    description = "Allow all outbound"
     from_port   = 0
     to_port     = 0
     protocol    = "-1"
     cidr_blocks = ["0.0.0.0/0"]
   }
 }
-resource "aws_security_group" "private_sg" {
+
+# ---------------- WEB SERVER SECURITY GROUP ----------------
+
+resource "aws_security_group" "web_sg" {
+  name   = "web-sg"
   vpc_id = aws_vpc.main.id
 
   ingress {
-    description     = "SSH from Bastion"
+    description     = "SSH only from Bastion"
     from_port       = 22
     to_port         = 22
     protocol        = "tcp"
@@ -44,14 +36,15 @@ resource "aws_security_group" "private_sg" {
   }
 
   ingress {
-    description = "HTTP inside VPC"
-    from_port   = 80
-    to_port     = 80
-    protocol    = "tcp"
-    cidr_blocks = ["10.0.0.0/16"]
+    description     = "HTTP only from Bastion"
+    from_port       = 80
+    to_port         = 80
+    protocol        = "tcp"
+    security_groups = [aws_security_group.bastion_sg.id]
   }
 
   egress {
+    description = "Allow internet via NAT"
     from_port   = 0
     to_port     = 0
     protocol    = "-1"

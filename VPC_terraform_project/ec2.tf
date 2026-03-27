@@ -1,23 +1,53 @@
-resource "aws_instance" "bastion" {
-  ami                         = "ami-0f5ee92e2d63afc18"
-  instance_type               = "t2.micro"
-  subnet_id                   = aws_subnet.public.id
-  vpc_security_group_ids      = [aws_security_group.bastion_sg.id]
-  key_name                    = var.key_name
-  associate_public_ip_address = true
+data "aws_ami" "amazon_linux" {
+  most_recent = true
+  owners = ["amazon"]
 
-  tags = {
-    Name = "Bastion-Host"
+  filter {
+    name = "name"
+    values = ["amzn2-ami-hvm-*"]
   }
 }
-resource "aws_instance" "private_ec2" {
-  ami                    = "ami-0f5ee92e2d63afc18"
-  instance_type          = "t2.micro"
-  subnet_id              = aws_subnet.private.id
-  vpc_security_group_ids = [aws_security_group.private_sg.id]
-  key_name               = var.key_name
+
+resource "aws_instance" "bastion" {
+  ami = data.aws_ami.amazon_linux.id
+  instance_type = var.instance_type
+  subnet_id = aws_subnet.public.id
+  key_name = var.key_name
+  vpc_security_group_ids = [aws_security_group.bastion_sg.id]
 
   tags = {
-    Name = "Private-Web-Server"
+    Name = "Bastion"
+  }
+}
+
+resource "aws_instance" "web" {
+  ami = data.aws_ami.amazon_linux.id
+  instance_type = var.instance_type
+  subnet_id = aws_subnet.private.id
+  key_name = var.key_name
+  vpc_security_group_ids = [aws_security_group.web_sg.id]
+
+  user_data = <<EOF
+#!/bin/bash
+yum update -y
+yum install httpd -y
+systemctl enable httpd
+systemctl start httpd
+EOF
+
+  tags = {
+    Name = "WebServer"
+  }
+}
+
+resource "aws_instance" "backend" {
+  ami = data.aws_ami.amazon_linux.id
+  instance_type = var.instance_type
+  subnet_id = aws_subnet.private.id
+  key_name = var.key_name
+  vpc_security_group_ids = [aws_security_group.web_sg.id]
+
+  tags = {
+    Name = "Backend"
   }
 }

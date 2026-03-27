@@ -1,23 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>My Python Website</title>
+    <meta charset="UTF-8">
+    <title>DevOps CI/CD Project</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<div class="container">
+    <header>
+        <h1>🚀 Terraform + Jenkins CI/CD Project</h1>
+        <p>Static Website Deployed Automatically</p>
+    </header>
 
-    <h1>My First Python Website</h1>
+    <section class="card">
+        <h2>Project Architecture</h2>
+        <ul>
+            <li>AWS VPC with Public & Private Subnet</li>
+            <li>EC2 Web Server hosting static site</li>
+            <li>Infrastructure Provisioned using Terraform</li>
+            <li>Website Deployment Automated using Jenkins</li>
+        </ul>
+    </section>
 
-    <p>This static website is served using Python.</p>
-
-    <button onclick="showMessage()">Click Me</button>
-
-    <p id="message"></p>
-
-</div>
+    <section class="card">
+        <h2>Deployment Status</h2>
+        <button onclick="showMessage()">Check Status</button>
+        <p id="status"></p>
+    </section>
 
 <script src="script.js"></script>
 

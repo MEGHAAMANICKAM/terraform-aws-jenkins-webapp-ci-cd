@@ -1,35 +1,27 @@
-body{
-    margin:0;
+body {
+    margin: 0;
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg,#6a11cb,#2575fc);
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
+    background: linear-gradient(120deg,#1d2671,#c33764);
+    color: white;
+    text-align: center;
 }
 
-.container{
-    background:white;
-    padding:40px;
-    border-radius:10px;
-    text-align:center;
-    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+header {
+    padding: 40px;
 }
 
-h1{
-    color:#333;
+.card {
+    background: rgba(255,255,255,0.1);
+    margin: 20px auto;
+    padding: 20px;
+    width: 60%;
+    border-radius: 10px;
 }
 
-button{
-    padding:12px 25px;
-    font-size:16px;
-    background:#2575fc;
-    color:white;
-    border:none;
-    border-radius:5px;
-    cursor:pointer;
-}
-
-button:hover{
-    background:#1a5ed8;
+button {
+    padding: 10px 20px;
+    background: #00ffcc;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
 }
